@@ -3,118 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#21121f">
-  <meta name="description" content="Yashwan Goddeti — student, creative developer, 3D artist, and lifelong learner.">
-  <title>Yashwan Goddeti — Curious by default</title>
+  <meta name="theme-color" content="#2440D8">
+  <meta name="description" content="Yashwan Goddeti: second-year student in India making things in code, Blender, video edits and robotics.">
+  <title>Yashwan Goddeti</title>
+
+  <!-- Fonts: Bricolage Grotesque (display), Instrument Sans (body), Caveat Brush (crayon notes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Caveat+Brush&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/img/hero-poster.webp">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <!--
+    Shared SVG pieces. Everything visual on the page reuses these:
+    #sticker  = the jagged white cut-out outline (filter, works on any element)
+    #crayon   = wobbly crayon edges + waxy grain
+    #hatch    = scribbled crayon fill used inside stars and tiles
+    #star     = spiky star shape
+  -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="sticker" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grow"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="grow" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feOffset in="rough" dx="5" dy="7" result="shadowShape"/>
+        <feFlood flood-color="#160E2E" flood-opacity=".55"/>
+        <feComposite in2="shadowShape" operator="in" result="shadow"/>
+        <feFlood flood-color="#FFFBF2"/>
+        <feComposite in2="rough" operator="in" result="outline"/>
+        <feMerge><feMergeNode in="shadow"/><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.7 1.25" result="holes"/>
+        <feComposite in="wobble" in2="holes" operator="in"/>
+      </filter>
+      <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M0 2 L9 2 M0 6.5 L9 6.5" stroke="#FFFBF2" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+      </pattern>
+      <symbol id="star" viewBox="0 0 100 100">
+        <path d="M50 2 L59 34 L92 14 L68 44 L98 56 L64 62 L76 96 L50 72 L24 97 L35 63 L2 58 L32 44 L9 13 L41 34 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Custom cursor carried over from the old site -->
   <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Yashwan Goddeti, home"><span class="brand-mark">Y<span>G</span></span><span class="brand-name">Yashwan Goddeti</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>＋</span></button>
-    <nav id="site-nav" aria-label="Main navigation">
-      <a href="#projects">Projects <i>01</i></a><a href="#about">About <i>02</i></a><a href="#roadmap">What’s next <i>03</i></a>
+    <a class="logo sticker" href="#home" aria-label="Yashwan Goddeti, back to top">YG</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#next">Next up</a>
+      <a href="#contact" class="nav-hi">Say hi</a>
     </nav>
-    <a class="availability" href="#contact"><span></span> Open to cool projects</a>
   </header>
 
   <main>
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-backdrop" data-parallax="0.025"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="public/hero-grass.png" aria-label="A looping Blender animation of a character facing away in a windswept grassy scene"><source src="public/charecter_still.mp4" type="video/mp4"></video></div>
-      <div class="hero-tint"></div>
-      <div class="hero-grid"></div>
-      <div class="hero-meta mono"><span>CREATIVE MIND / INDIA</span><span>STUDENT · MAKER · EDITOR</span></div>
-      <div class="hero-copy" data-parallax="-0.012">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Currently becoming</p>
-        <h1 id="hero-title">Yashwan<br><em>Goddeti</em><sup>✳</sup></h1>
-        <p class="hero-intro">I make ideas move —<br><strong>in code, pixels &amp; 3D.</strong></p>
+    <!-- ============ HOME ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.webp"
+             aria-label="Looping Blender animation: my character, seen from behind, scarf blowing on a windy green hill">
+        <source src="assets/video/hero-loop.webm" type="video/webm">
+        <source src="assets/video/hero-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-gridpaper" aria-hidden="true"></div>
+      <div class="hero-halftone" aria-hidden="true"></div>
+
+      <!-- Doodles and stickers. data-depth sets how much each one drifts with the mouse. -->
+      <svg class="scribble scribble-a" data-depth="18" viewBox="0 0 300 120" aria-hidden="true"><path d="M10 80 C40 10 70 110 100 50 S160 10 170 70 S230 110 250 40 S290 30 290 70"/></svg>
+      <svg class="scribble scribble-b" data-depth="-12" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 30 C150 30 170 80 140 110 C110 140 60 120 70 85 C80 50 130 60 125 95 C120 120 95 118 95 100"/></svg>
+      <svg class="star star-pink hero-pop" data-depth="26" aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg>
+      <svg class="star star-gold hero-pop" data-depth="-20" aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg>
+      <svg class="star star-white hero-pop" data-depth="14" aria-hidden="true"><use href="#star"/></svg>
+      <span class="sparkles" aria-hidden="true"></span>
+
+      <div class="hero-copy">
+        <p class="hero-tag sticker hero-pop" data-depth="10">2nd-year student, India</p>
+        <h1 id="hero-name" class="hero-name">
+          <span class="name-piece sticker hero-pop" data-depth="6">Yashwan</span>
+          <span class="name-piece name-piece-2 sticker hero-pop" data-depth="9">Goddeti</span>
+        </h1>
+        <p class="hero-line sticker hero-pop" data-depth="12">I make things in code, Blender and the edit timeline. Then I go learn something new.</p>
       </div>
-      <div class="hero-sticker sticker-spark" aria-hidden="true">✳</div>
-      <div class="hero-sticker sticker-note" aria-hidden="true">curious<br>by default ↗</div>
-      <div class="hero-bottom"><span class="mono">SCROLL TO EXPLORE</span><a class="scroll-cue" href="#projects" aria-label="Scroll to projects"><span></span>↓</a><span class="hero-index mono">01 — 04</span></div>
-      <div class="hero-side mono" aria-hidden="true">ALWAYS IN PROGRESS · ALWAYS IN PROGRESS ·</div>
+
+      <a class="scroll-cue sticker hero-pop" href="#projects">Scroll down <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="projects section-pad" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-line"></span> The playground</p><h2 id="projects-title">Things I’ve<br><em>been making.</em></h2></div><p class="section-note">A little code, a little chaos,<br>and a lot of learning.</p></div>
-      <div class="project-grid">
-        <article class="project-card project-feature reveal" data-tilt>
-          <a class="project-link" href="https://github.com/yashacker/blender-3d-practice" target="_blank" rel="noreferrer" aria-label="See Blender 3D practice on GitHub">
-            <div class="project-art art-blender"><img src="public/hero-grass.png" alt="Blender scene of a golden character peeking over flowered green grass under a blue sky" loading="lazy"><span class="art-stamp">WORLD<br>BUILDING<br>✳</span><span class="project-number">01</span></div>
-            <div class="project-info"><div><span class="project-type mono">3D / BLENDER</span><h3>Little worlds,<br>big feelings.</h3></div><span class="arrow-circle">↗</span></div>
-            <p class="project-desc">Character, grass, flowers and scene studies from my Blender practice. Building places I want to wander around in.</p>
-            <div class="tags"><span>Blender</span><span>3D</span><span>World building</span></div>
-          </a>
-        </article>
-        <article class="project-card project-ai reveal" data-tilt>
-          <a class="project-link" href="https://github.com/yashacker/agentic-AI" target="_blank" rel="noreferrer" aria-label="See Agentic AI experiments on GitHub">
-            <div class="project-art art-ai"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ai-core">AI<span>↗</span></div><span class="art-caption mono">THINK / RETRIEVE / DO</span><span class="project-number">02</span></div>
-            <div class="project-info"><div><span class="project-type mono">AI / EXPERIMENTS</span><h3>Agentic AI<br>experiments.</h3></div><span class="arrow-circle">↗</span></div>
-            <p class="project-desc">Exploring agents, RAG, tools, and vector search. A work in progress that keeps giving me new questions.</p>
-            <div class="tags"><span>Python</span><span>RAG</span><span>Agents</span></div>
-          </a>
-        </article>
-        <article class="project-card project-invoice reveal" data-tilt>
-          <a class="project-link" href="https://github.com/yashacker/intelligent-invoice-parser" target="_blank" rel="noreferrer" aria-label="See Intelligent Invoice Parser on GitHub">
-            <div class="project-art art-invoice"><div class="receipt"><b>INVOICE</b><span></span><span></span><span></span><span class="receipt-total">₹ ·····</span></div><div class="scan-corner">OCR<br>↙</div><span class="project-number">03</span></div>
-            <div class="project-info"><div><span class="project-type mono">AI / DOCUMENTS</span><h3>Intelligent<br>invoice parser.</h3></div><span class="arrow-circle">↗</span></div>
-            <p class="project-desc">An OCR and layout-rules project for pulling structured fields out of messy invoices.</p>
-            <div class="tags"><span>Python</span><span>OCR</span><span>Layout rules</span></div>
-          </a>
-        </article>
-        <article class="project-card project-motion reveal" data-tilt>
-          <a class="project-link" href="https://drive.google.com/file/d/1IWVcbQ8c2I_9M4yH4nCc-ecd6FK8FNOo/view?usp=drive_link" target="_blank" rel="noreferrer" aria-label="Watch video edit on Google Drive">
-            <div class="project-art art-motion"><div class="motion-word">PLAY<br><em>IT</em><br>BACK</div><div class="play-button">▶</div><span class="project-number">04</span><span class="art-caption mono">CUT · COLOR · FEEL</span></div>
-            <div class="project-info"><div><span class="project-type mono">VIDEO / EDITING</span><h3>Moments,<br>with a rhythm.</h3></div><span class="arrow-circle">↗</span></div>
-            <p class="project-desc">Freelance edits for an Instagram creator, plus the vlog cuts I make with my friends.</p>
-            <div class="tags"><span>Reels</span><span>Vlogs</span><span>Video editing</span></div>
-            <div class="edit-links"><span class="mono">WATCH EDITS</span><a href="https://drive.google.com/file/d/1IWVcbQ8c2I_9M4yH4nCc-ecd6FK8FNOo/view?usp=drive_link" target="_blank" rel="noreferrer">01 ↗</a><a href="https://drive.google.com/file/d/1ddJY_GwtsoKnV-pmpOvRBDeA6KGTcl7Y/view?usp=drive_link" target="_blank" rel="noreferrer">02 ↗</a></div>
-          </a>
-        </article>
-        <article class="project-card project-robot reveal" data-tilt>
-          <div class="project-art art-robot"><div class="hand"><i></i><i></i><i></i><i></i><b></b></div><span class="build-badge">IN<br>BUILD</span><span class="project-number">05</span></div>
-          <div class="project-info"><div><span class="project-type mono">ROBOTICS / EMBEDDED</span><h3>A hand with<br>a mind of its own.</h3></div><span class="arrow-circle">↗</span></div>
-          <p class="project-desc">A robotic hand that moves on its own. I’m bringing embedded systems and robotics together, one iteration at a time.</p>
-          <div class="tags"><span>Embedded systems</span><span>Robotics</span><span>In progress</span></div>
-        </article>
-        <article class="project-card project-bitcoin reveal" data-tilt>
-          <div class="project-art art-bitcoin"><div class="chart-label mono">BTC / UP OR DOWN?</div><svg viewBox="0 0 500 210" role="img" aria-label="Decorative zigzag line chart"><path d="M8 175 C45 160 48 118 88 138 S129 180 166 110 S220 127 252 82 S304 124 343 55 S405 83 438 28 S473 48 493 12"/></svg><span class="chart-chip">↑ ?</span><span class="project-number">06</span></div>
-          <div class="project-info"><div><span class="project-type mono">AI / DATA</span><h3>Bitcoin,<br>with a forecast.</h3></div><span class="arrow-circle">↗</span></div>
-          <p class="project-desc">A prediction project exploring whether Bitcoin might move up or down, with a graph to see the signal.</p>
-          <div class="tags"><span>AI</span><span>Prediction</span><span>Data visualisation</span></div>
-        </article>
+    <!-- ============ PROJECTS ============ -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="tiles" aria-hidden="true">
+        <i style="--x:4%;--y:6%;--c:#EC2E74"></i><i style="--x:9%;--y:9%;--c:#FFC93C"></i><i style="--x:88%;--y:4%;--c:#3FAE3A"></i>
+        <i style="--x:92%;--y:8%;--c:#2440D8"></i><i style="--x:80%;--y:48%;--c:#EC2E74"></i><i style="--x:2%;--y:58%;--c:#3FAE3A"></i>
+        <i style="--x:6%;--y:62%;--c:#2440D8"></i><i style="--x:50%;--y:96%;--c:#FFC93C"></i><i style="--x:94%;--y:88%;--c:#FFC93C"></i>
       </div>
-      <div class="more-projects reveal"><span class="mono">ALSO IN THE LAB</span><p><a href="https://github.com/yashacker/face-recognition-model" target="_blank" rel="noreferrer">Face recognition ↗</a><a href="https://github.com/yashacker/human-pose-detection" target="_blank" rel="noreferrer">Human pose detection ↗</a><a href="https://github.com/yashacker/leet-code_questions_solved" target="_blank" rel="noreferrer">LeetCode solutions ↗</a></p></div>
-    </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳&nbsp;</span><span>NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳&nbsp;</span></div></div>
-      <div class="about-inner section-pad">
-        <div class="about-left reveal"><p class="eyebrow"><span class="eyebrow-line"></span> My operating system</p><h2 id="about-title">Curiosity<br>is the <em>whole</em><br>point.</h2><div class="about-doodle" aria-hidden="true">↘</div></div>
-        <div class="about-right reveal"><p class="about-copy">I’m a second-year student in India who never wants to learn just one thing. I’m exploring AI, cybersecurity, embedded systems, Blender, and editing — then turning the interesting bits into things you can see, click, or play.</p><p class="about-copy smaller">Every new skill gives me another way to bring a thought to life. The goal? Keep learning, keep making, and see how far the ideas go.</p>
-          <div class="skill-cloud" aria-label="Skills and interests"><span class="skill skill-red">AI <b>↗</b></span><span class="skill skill-outline">cybersecurity</span><span class="skill skill-purple">embedded systems <b>✳</b></span><span class="skill skill-small">BLENDER</span><span class="skill skill-outline">video editing</span><span class="skill skill-red">code + curiosity</span></div>
+      <div class="wrap">
+        <h2 id="projects-title" class="section-title sticker">Stuff I made</h2>
+        <p class="section-lede">Some of it works, some of it is still in pieces on my desk. All of it taught me something.</p>
+
+        <div class="project-collage">
+          <!-- Bitcoin predictor -->
+          <article class="project p-btc sticker">
+            <svg class="star project-star" aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg>
+            <h3>Bitcoin up-or-down predictor</h3>
+            <p>An AI model that guesses whether Bitcoin's price goes up or down next, then plots the graph so you can see the call.</p>
+            <svg class="btc-chart" viewBox="0 0 400 140" role="img" aria-label="Doodled price line going up and down">
+              <path d="M6 110 C40 96 52 60 86 78 S130 122 164 70 S214 80 240 44 S296 84 324 36 S372 40 394 12"/>
+            </svg>
+            <ul class="tags"><li>Python</li><li>Machine learning</li><li>Graphs</li></ul>
+            <a class="project-link placeholder" href="#" aria-disabled="true">[PLACEHOLDER: repo link]</a>
+          </article>
+
+          <!-- Robotic hand -->
+          <article class="project p-hand sticker">
+            <span class="badge">In the build</span>
+            <h3>A robotic hand that moves on its own</h3>
+            <p>Where embedded systems meets robotics. Servos, wires and a lot of trial and error.</p>
+            <div class="media-slot">[PLACEHOLDER: photo or clip of the hand, 800×600]</div>
+            <ul class="tags"><li>Embedded systems</li><li>Robotics</li><li>Microcontrollers</li></ul>
+            <a class="project-link placeholder" href="#" aria-disabled="true">[PLACEHOLDER: repo or video link]</a>
+          </article>
+
+          <!-- Blender -->
+          <article class="project p-blender sticker">
+            <h3>Blender worlds and games</h3>
+            <p>Characters, cozy rooms, a hut, an underwater shark. Little worlds I want to walk around in, and the start of my games.</p>
+            <div class="render-strip">
+              <img src="assets/img/room.webp" alt="Warm orange bedroom with sunlight through the window" loading="lazy" width="1200" height="675">
+              <img src="assets/img/hut.webp" alt="Old stone hut on a grassy field" loading="lazy" width="1200" height="675">
+              <img src="assets/img/shark.webp" alt="A shark swimming in deep blue water" loading="lazy" width="1200" height="675">
+            </div>
+            <ul class="tags"><li>Blender</li><li>3D</li><li>Game dev</li></ul>
+            <a class="project-link" href="https://github.com/yashacker/blender-3d-practice" target="_blank" rel="noreferrer">See the files on GitHub ↗</a>
+          </article>
+
+          <!-- Video edits -->
+          <article class="project p-video sticker">
+            <h3>Reels and vlog edits</h3>
+            <p>Freelance edits for an Instagram creator, plus the vlogs I cut for my friend group.</p>
+            <div class="edit-grid">
+              <!-- Drop a short muted preview clip at the src below and it autoplays. Click opens the full edit. -->
+              <button class="edit" data-drive="1IWVcbQ8c2I_9M4yH4nCc-ecd6FK8FNOo" aria-label="Play edit 1">
+                <span class="edit-fallback">[PLACEHOLDER: 5s preview clip]</span>
+                <video muted loop playsinline preload="none" data-autoplay><source src="assets/video/edit-01-preview.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">▶</span>
+              </button>
+              <button class="edit" data-drive="1ddJY_GwtsoKnV-pmpOvRBDeA6KGTcl7Y" aria-label="Play edit 2">
+                <span class="edit-fallback">[PLACEHOLDER: 5s preview clip]</span>
+                <video muted loop playsinline preload="none" data-autoplay><source src="assets/video/edit-02-preview.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <ul class="tags"><li>Reels</li><li>Vlogs</li><li>Video editing</li></ul>
+          </article>
+        </div>
+
+        <div class="lab">
+          <h3 class="lab-title">Also on my GitHub</h3>
+          <ul class="lab-list">
+            <li><a href="https://github.com/yashacker/intelligent-invoice-parser" target="_blank" rel="noreferrer"><b>Intelligent invoice parser</b> Pulls structured fields out of messy invoice images with OCR and layout rules. Python.</a></li>
+            <li><a href="https://github.com/yashacker/agentic-AI" target="_blank" rel="noreferrer"><b>Agentic AI</b> Experiments with AI agents. Python.</a></li>
+            <li><a href="https://github.com/yashacker/agentic_worker" target="_blank" rel="noreferrer"><b>Agentic worker</b> More agent experiments. Python.</a></li>
+            <li><a href="https://github.com/yashacker/face-recognition-model" target="_blank" rel="noreferrer"><b>Face recognition</b> Real-time face recognition from a webcam with OpenCV. Python.</a></li>
+            <li><a href="https://github.com/yashacker/human-pose-detection" target="_blank" rel="noreferrer"><b>Human pose detection</b> Tracks body landmarks live with MediaPipe. Python.</a></li>
+            <li><a href="https://github.com/yashacker/gaming-cafe-management-system" target="_blank" rel="noreferrer"><b>Gaming cafe manager</b> My end-term project for running a gaming cafe. JavaScript.</a></li>
+            <li><a href="https://github.com/yashacker/leet-code_questions_solved" target="_blank" rel="noreferrer"><b>LeetCode solutions</b> Every problem I've solved, in one place.</a></li>
+          </ul>
         </div>
       </div>
-      <div class="about-foot mono"><span>LEARNING IN PUBLIC</span><span>NO FINAL FORM ✳</span><span>JUST THE NEXT VERSION</span></div>
     </section>
 
-    <section class="roadmap section-pad" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-line"></span> To be continued</p><h2 id="roadmap-title">Next up<br><em>on the list.</em></h2></div><p class="section-note">No finish line. Just<br>the next thing to learn.</p></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><span class="timeline-status status-now">NOW</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">01 / HARDWARE</span><h3>Get the robotic hand moving.</h3><p>Keep iterating until the mechanics and electronics work together smoothly.</p></div><span class="timeline-scribble">⟶</span></article>
-        <article class="timeline-item reveal"><span class="timeline-status status-now">NOW</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">02 / MACHINE LEARNING</span><h3>Make the prediction model smarter.</h3><p>Improve the Bitcoin up-or-down project and make its graph tell a clearer story.</p></div><span class="timeline-scribble">↗</span></article>
-        <article class="timeline-item reveal"><span class="timeline-status status-next">NEXT</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">03 / DEEPER DIVE</span><h3>Go deeper on security + embedded.</h3><p>Keep building a stronger foundation in cybersecurity and low-level systems.</p></div><span class="timeline-scribble">✳</span></article>
-        <article class="timeline-item reveal"><span class="timeline-status status-next">NEXT</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">04 / PLAY</span><h3>Make more worlds and games.</h3><p>Bring more ideas into Blender and make them interactive.</p></div><span class="timeline-scribble">⟶</span></article>
+    <!-- ============ PHILOSOPHY ============ -->
+    <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track"><span>never stop learning ✶ never stop learning ✶ never stop learning ✶&nbsp;</span><span>never stop learning ✶ never stop learning ✶ never stop learning ✶&nbsp;</span></div>
+      </div>
+      <div class="wrap philosophy-inner">
+        <div class="note sticker">
+          <h2 id="philosophy-title">Never stop learning.</h2>
+          <p>I don't want to be good at just one thing. Every new skill, from AI to cybersecurity to embedded systems, is another way to take an idea out of my head and make it real.</p>
+          <p>So the plan is simple: keep learning, keep building, and get a little closer to the best version of myself each time.</p>
+        </div>
+        <ul class="skills" aria-label="Things I'm learning">
+          <li class="skill s-ai"><svg aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg><span>AI</span></li>
+          <li class="skill s-sec"><svg aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg><span>Cybersecurity</span></li>
+          <li class="skill s-emb"><svg aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg><span>Embedded systems</span></li>
+          <li class="skill s-bl"><svg aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg><span>Blender</span></li>
+          <li class="skill s-ed"><svg aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg><span>Editing</span></li>
+          <li class="skill s-code"><svg aria-hidden="true"><use href="#star"/><use href="#star" class="star-hatch"/></svg><span>Code</span></li>
+        </ul>
       </div>
     </section>
 
-    <footer class="footer" id="contact"><div class="footer-top section-pad"><div class="footer-main"><p class="eyebrow"><span class="eyebrow-line"></span> Got an idea?</p><h2>Let’s make<br><em>something.</em></h2></div><a class="contact-orb" href="https://github.com/yashacker?tab=repositories" target="_blank" rel="noreferrer"><span>FIND ME<br>ON GITHUB</span><b>↗</b></a></div><div class="footer-bottom section-pad"><a class="brand" href="#home"><span class="brand-mark">Y<span>G</span></span><span class="brand-name">Yashwan Goddeti</span></a><span class="mono footer-note">MADE WITH CURIOSITY, IN INDIA · © 2026</span><a class="back-top mono" href="#home">BACK TO TOP ↑</a></div></footer>
+    <!-- ============ FUTURE PLANS ============ -->
+    <section class="next" id="next" aria-labelledby="next-title">
+      <div class="wrap">
+        <h2 id="next-title" class="section-title sticker">Next up</h2>
+        <p class="section-lede">What I'm on right now, and what comes after.</p>
+      </div>
+      <div class="road-wrap wrap">
+        <!-- The polka-dot paper road. It draws itself as you scroll (script.js). -->
+        <svg class="road" viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
+          <defs><mask id="road-mask"><path class="road-reveal" d="M500 0 C900 120 900 300 500 330 S100 540 500 640 S900 860 500 960 S200 1120 500 1200" stroke="#fff" stroke-width="140" fill="none"/></mask></defs>
+          <g mask="url(#road-mask)">
+            <path d="M500 0 C900 120 900 300 500 330 S100 540 500 640 S900 860 500 960 S200 1120 500 1200" stroke="#FFC93C" stroke-width="90" fill="none" stroke-linecap="round"/>
+            <path d="M500 0 C900 120 900 300 500 330 S100 540 500 640 S900 860 500 960 S200 1120 500 1200" stroke="#F28A1E" stroke-width="22" stroke-dasharray="0 34" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+        <ol class="stops">
+          <li class="stop sticker"><span class="when now">Now</span><h3>Finish the robotic hand</h3><p>Get the mechanics and electronics working together so it moves smoothly on its own.</p></li>
+          <li class="stop sticker"><span class="when now">Now</span><h3>Make the prediction model smarter</h3><p>Better data, better features, and a graph that tells a clearer story.</p></li>
+          <li class="stop sticker"><span class="when next">Next</span><h3>Go deeper on security and embedded</h3><p>Build a solid base in cybersecurity and low-level systems.</p></li>
+          <li class="stop sticker"><span class="when next">Next</span><h3>Make more games in Blender</h3><p>Turn the little worlds into things you can actually play.</p></li>
+        </ol>
+      </div>
+    </section>
   </main>
+
+  <!-- ============ CONTACT ============ -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <h2 class="say-hi sticker">Say hi</h2>
+      <p class="footer-line">Got a project, an edit, or something weird you want to build? I'm in.</p>
+      <ul class="contact-links">
+        <li><a class="sticker" href="https://github.com/yashacker" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a class="sticker placeholder" href="#" aria-disabled="true">[PLACEHOLDER: Instagram]</a></li>
+        <li><a class="sticker placeholder" href="#" aria-disabled="true">[PLACEHOLDER: LinkedIn]</a></li>
+        <li><a class="sticker placeholder" href="#" aria-disabled="true">[PLACEHOLDER: email]</a></li>
+      </ul>
+      <p class="footer-small">Made by Yashwan Goddeti, 2026. Hero render made in Blender by me.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox for the video edits -->
+  <dialog class="lightbox" aria-label="Video edit player">
+    <button class="lightbox-close" aria-label="Close video">✕</button>
+    <div class="lightbox-frame"></div>
+  </dialog>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
