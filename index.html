@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21121f">
+  <meta name="description" content="Yashwan Goddeti — student, creative developer, 3D artist, and lifelong learner.">
+  <title>Yashwan Goddeti — Curious by default</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Yashwan Goddeti, home"><span class="brand-mark">Y<span>G</span></span><span class="brand-name">Yashwan Goddeti</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>＋</span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="#projects">Projects <i>01</i></a><a href="#about">About <i>02</i></a><a href="#roadmap">What’s next <i>03</i></a>
+    </nav>
+    <a class="availability" href="#contact"><span></span> Open to cool projects</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-backdrop" data-parallax="0.025"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="public/hero-grass.png" aria-label="A looping Blender animation of a character facing away in a windswept grassy scene"><source src="public/charecter_still.mp4" type="video/mp4"></video></div>
+      <div class="hero-tint"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-meta mono"><span>CREATIVE MIND / INDIA</span><span>STUDENT · MAKER · EDITOR</span></div>
+      <div class="hero-copy" data-parallax="-0.012">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Currently becoming</p>
+        <h1 id="hero-title">Yashwan<br><em>Goddeti</em><sup>✳</sup></h1>
+        <p class="hero-intro">I make ideas move —<br><strong>in code, pixels &amp; 3D.</strong></p>
+      </div>
+      <div class="hero-sticker sticker-spark" aria-hidden="true">✳</div>
+      <div class="hero-sticker sticker-note" aria-hidden="true">curious<br>by default ↗</div>
+      <div class="hero-bottom"><span class="mono">SCROLL TO EXPLORE</span><a class="scroll-cue" href="#projects" aria-label="Scroll to projects"><span></span>↓</a><span class="hero-index mono">01 — 04</span></div>
+      <div class="hero-side mono" aria-hidden="true">ALWAYS IN PROGRESS · ALWAYS IN PROGRESS ·</div>
+    </section>
+
+    <section class="projects section-pad" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-line"></span> The playground</p><h2 id="projects-title">Things I’ve<br><em>been making.</em></h2></div><p class="section-note">A little code, a little chaos,<br>and a lot of learning.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-feature reveal" data-tilt>
+          <a class="project-link" href="https://github.com/yashacker/blender-3d-practice" target="_blank" rel="noreferrer" aria-label="See Blender 3D practice on GitHub">
+            <div class="project-art art-blender"><img src="public/hero-grass.png" alt="Blender scene of a golden character peeking over flowered green grass under a blue sky" loading="lazy"><span class="art-stamp">WORLD<br>BUILDING<br>✳</span><span class="project-number">01</span></div>
+            <div class="project-info"><div><span class="project-type mono">3D / BLENDER</span><h3>Little worlds,<br>big feelings.</h3></div><span class="arrow-circle">↗</span></div>
+            <p class="project-desc">Character, grass, flowers and scene studies from my Blender practice. Building places I want to wander around in.</p>
+            <div class="tags"><span>Blender</span><span>3D</span><span>World building</span></div>
+          </a>
+        </article>
+        <article class="project-card project-ai reveal" data-tilt>
+          <a class="project-link" href="https://github.com/yashacker/agentic-AI" target="_blank" rel="noreferrer" aria-label="See Agentic AI experiments on GitHub">
+            <div class="project-art art-ai"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ai-core">AI<span>↗</span></div><span class="art-caption mono">THINK / RETRIEVE / DO</span><span class="project-number">02</span></div>
+            <div class="project-info"><div><span class="project-type mono">AI / EXPERIMENTS</span><h3>Agentic AI<br>experiments.</h3></div><span class="arrow-circle">↗</span></div>
+            <p class="project-desc">Exploring agents, RAG, tools, and vector search. A work in progress that keeps giving me new questions.</p>
+            <div class="tags"><span>Python</span><span>RAG</span><span>Agents</span></div>
+          </a>
+        </article>
+        <article class="project-card project-invoice reveal" data-tilt>
+          <a class="project-link" href="https://github.com/yashacker/intelligent-invoice-parser" target="_blank" rel="noreferrer" aria-label="See Intelligent Invoice Parser on GitHub">
+            <div class="project-art art-invoice"><div class="receipt"><b>INVOICE</b><span></span><span></span><span></span><span class="receipt-total">₹ ·····</span></div><div class="scan-corner">OCR<br>↙</div><span class="project-number">03</span></div>
+            <div class="project-info"><div><span class="project-type mono">AI / DOCUMENTS</span><h3>Intelligent<br>invoice parser.</h3></div><span class="arrow-circle">↗</span></div>
+            <p class="project-desc">An OCR and layout-rules project for pulling structured fields out of messy invoices.</p>
+            <div class="tags"><span>Python</span><span>OCR</span><span>Layout rules</span></div>
+          </a>
+        </article>
+        <article class="project-card project-motion reveal" data-tilt>
+          <a class="project-link" href="https://drive.google.com/file/d/1IWVcbQ8c2I_9M4yH4nCc-ecd6FK8FNOo/view?usp=drive_link" target="_blank" rel="noreferrer" aria-label="Watch video edit on Google Drive">
+            <div class="project-art art-motion"><div class="motion-word">PLAY<br><em>IT</em><br>BACK</div><div class="play-button">▶</div><span class="project-number">04</span><span class="art-caption mono">CUT · COLOR · FEEL</span></div>
+            <div class="project-info"><div><span class="project-type mono">VIDEO / EDITING</span><h3>Moments,<br>with a rhythm.</h3></div><span class="arrow-circle">↗</span></div>
+            <p class="project-desc">Freelance edits for an Instagram creator, plus the vlog cuts I make with my friends.</p>
+            <div class="tags"><span>Reels</span><span>Vlogs</span><span>Video editing</span></div>
+            <div class="edit-links"><span class="mono">WATCH EDITS</span><a href="https://drive.google.com/file/d/1IWVcbQ8c2I_9M4yH4nCc-ecd6FK8FNOo/view?usp=drive_link" target="_blank" rel="noreferrer">01 ↗</a><a href="https://drive.google.com/file/d/1ddJY_GwtsoKnV-pmpOvRBDeA6KGTcl7Y/view?usp=drive_link" target="_blank" rel="noreferrer">02 ↗</a></div>
+          </a>
+        </article>
+        <article class="project-card project-robot reveal" data-tilt>
+          <div class="project-art art-robot"><div class="hand"><i></i><i></i><i></i><i></i><b></b></div><span class="build-badge">IN<br>BUILD</span><span class="project-number">05</span></div>
+          <div class="project-info"><div><span class="project-type mono">ROBOTICS / EMBEDDED</span><h3>A hand with<br>a mind of its own.</h3></div><span class="arrow-circle">↗</span></div>
+          <p class="project-desc">A robotic hand that moves on its own. I’m bringing embedded systems and robotics together, one iteration at a time.</p>
+          <div class="tags"><span>Embedded systems</span><span>Robotics</span><span>In progress</span></div>
+        </article>
+        <article class="project-card project-bitcoin reveal" data-tilt>
+          <div class="project-art art-bitcoin"><div class="chart-label mono">BTC / UP OR DOWN?</div><svg viewBox="0 0 500 210" role="img" aria-label="Decorative zigzag line chart"><path d="M8 175 C45 160 48 118 88 138 S129 180 166 110 S220 127 252 82 S304 124 343 55 S405 83 438 28 S473 48 493 12"/></svg><span class="chart-chip">↑ ?</span><span class="project-number">06</span></div>
+          <div class="project-info"><div><span class="project-type mono">AI / DATA</span><h3>Bitcoin,<br>with a forecast.</h3></div><span class="arrow-circle">↗</span></div>
+          <p class="project-desc">A prediction project exploring whether Bitcoin might move up or down, with a graph to see the signal.</p>
+          <div class="tags"><span>AI</span><span>Prediction</span><span>Data visualisation</span></div>
+        </article>
+      </div>
+      <div class="more-projects reveal"><span class="mono">ALSO IN THE LAB</span><p><a href="https://github.com/yashacker/face-recognition-model" target="_blank" rel="noreferrer">Face recognition ↗</a><a href="https://github.com/yashacker/human-pose-detection" target="_blank" rel="noreferrer">Human pose detection ↗</a><a href="https://github.com/yashacker/leet-code_questions_solved" target="_blank" rel="noreferrer">LeetCode solutions ↗</a></p></div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳&nbsp;</span><span>NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳ NEVER STOP LEARNING ✳&nbsp;</span></div></div>
+      <div class="about-inner section-pad">
+        <div class="about-left reveal"><p class="eyebrow"><span class="eyebrow-line"></span> My operating system</p><h2 id="about-title">Curiosity<br>is the <em>whole</em><br>point.</h2><div class="about-doodle" aria-hidden="true">↘</div></div>
+        <div class="about-right reveal"><p class="about-copy">I’m a second-year student in India who never wants to learn just one thing. I’m exploring AI, cybersecurity, embedded systems, Blender, and editing — then turning the interesting bits into things you can see, click, or play.</p><p class="about-copy smaller">Every new skill gives me another way to bring a thought to life. The goal? Keep learning, keep making, and see how far the ideas go.</p>
+          <div class="skill-cloud" aria-label="Skills and interests"><span class="skill skill-red">AI <b>↗</b></span><span class="skill skill-outline">cybersecurity</span><span class="skill skill-purple">embedded systems <b>✳</b></span><span class="skill skill-small">BLENDER</span><span class="skill skill-outline">video editing</span><span class="skill skill-red">code + curiosity</span></div>
+        </div>
+      </div>
+      <div class="about-foot mono"><span>LEARNING IN PUBLIC</span><span>NO FINAL FORM ✳</span><span>JUST THE NEXT VERSION</span></div>
+    </section>
+
+    <section class="roadmap section-pad" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-line"></span> To be continued</p><h2 id="roadmap-title">Next up<br><em>on the list.</em></h2></div><p class="section-note">No finish line. Just<br>the next thing to learn.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><span class="timeline-status status-now">NOW</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">01 / HARDWARE</span><h3>Get the robotic hand moving.</h3><p>Keep iterating until the mechanics and electronics work together smoothly.</p></div><span class="timeline-scribble">⟶</span></article>
+        <article class="timeline-item reveal"><span class="timeline-status status-now">NOW</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">02 / MACHINE LEARNING</span><h3>Make the prediction model smarter.</h3><p>Improve the Bitcoin up-or-down project and make its graph tell a clearer story.</p></div><span class="timeline-scribble">↗</span></article>
+        <article class="timeline-item reveal"><span class="timeline-status status-next">NEXT</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">03 / DEEPER DIVE</span><h3>Go deeper on security + embedded.</h3><p>Keep building a stronger foundation in cybersecurity and low-level systems.</p></div><span class="timeline-scribble">✳</span></article>
+        <article class="timeline-item reveal"><span class="timeline-status status-next">NEXT</span><div class="timeline-marker"></div><div class="timeline-copy"><span class="mono">04 / PLAY</span><h3>Make more worlds and games.</h3><p>Bring more ideas into Blender and make them interactive.</p></div><span class="timeline-scribble">⟶</span></article>
+      </div>
+    </section>
+
+    <footer class="footer" id="contact"><div class="footer-top section-pad"><div class="footer-main"><p class="eyebrow"><span class="eyebrow-line"></span> Got an idea?</p><h2>Let’s make<br><em>something.</em></h2></div><a class="contact-orb" href="https://github.com/yashacker?tab=repositories" target="_blank" rel="noreferrer"><span>FIND ME<br>ON GITHUB</span><b>↗</b></a></div><div class="footer-bottom section-pad"><a class="brand" href="#home"><span class="brand-mark">Y<span>G</span></span><span class="brand-name">Yashwan Goddeti</span></a><span class="mono footer-note">MADE WITH CURIOSITY, IN INDIA · © 2026</span><a class="back-top mono" href="#home">BACK TO TOP ↑</a></div></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
